@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haloo sengg</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg,#fff0f5,#ffe4e1);
+    color:#333;
+    line-height:1.8;
+    padding:20px;
+}
+
+.container{
+    max-width:800px;
+    margin:0 auto;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
+}
+
+h1{
+    text-align:center;
+    color:#e91e63;
+    margin-bottom:25px;
+}
+
+.message{
+    white-space:pre-line;
+    margin-bottom:40px;
+}
+
+.buttons{
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+    min-height:100px;
+}
+
+.btn{
+    border:none;
+    text-decoration:none;
+    padding:14px 24px;
+    border-radius:12px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+}
+
+.btn-yes{
+    background:#4CAF50;
+    color:white;
+}
+
+.btn-no{
+    background:#F44336;
+    color:white;
+}
+
+#runawayBtn{
+    position:absolute;
+    left:55%;
+}
+
+#overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(255,255,255,.95);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:9999;
+    text-align:center;
+    padding:20px;
+}
+
+#overlay h2{
+    color:#e91e63;
+    margin-bottom:10px;
+    font-size:2rem;
+}
+
+#overlay p{
+    font-size:1.2rem;
+}
+
+.heart{
+    font-size:60px;
+    animation:beat 1s infinite;
+}
+
+@keyframes beat{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Haloo sengg</h1>
+
+    <div class="message">
+Beberapa kali kamu tanya,
+“Ada yang kamu sebelin dari aku ga?”,
+“Aku ada kurang ga?”
+Setelah dipikir-pikir ternyata memang tidak ada.
+
+Aku oke-oke aja kalo misalnya kamu lagi aku bilangin terus dijawab “tapi kan blablabla”.
+Aku oke-oke aja misal kamu telat makan abis itu ribut mual, pusing, asam lambung naik.
+Karena aku juga ga butuh kamu yang nurut tiap aku bilangin,
+Aku ga butuh kamu yang selalu makan tepat waktu.
+Aku cuma butuh kamu doang. Asal kamu ada, udah cukup.
+
+Ada kalo aku mau ngomongin pemerintah
+Ada kalo mau ngomongin bola
+Ada kalo aku mau ngeluh rumah berantakan
+
+Kalo kamu, seperti perempuan pada umumnya
+Butuh perlakukan-perlakuan biar terus ngerasa disayang
+Yang belakangan ini aku tidak lakukan
+Aku keenakan nyantai
+
+Aku tau kamu selalu ada, jadi aku nyantai
+Aku tau kamu mandiri aku nyantai
+Padahal kamu butuh hal-hal kecil dari aku
+
+Dibeliin coklat kalo lagi sedih
+Dianter jemput sesekali
+Tapi udah ga pernah aku lakuin lagi belakangan ini
+
+Aku paham sekali kamu marah
+Bales grup bisa, bales kamu keskip
+Dan udah terjadi berulang-ulang
+
+Aku minta maaf selama ini banyak kurang
+Suka bikin marah,
+Suka bikin khawatir,
+Paling parah bikin kamu ngerasa ga dipeduliin
+Bikin kamu ngerasa ga disayang
+
+Belum lama aku pernah bilang
+“Aku bakal berusaha ga ngulangin kesalahan aku”
+Tapi aku gagal
+Aneh rasanya kalo sekarang aku bilang kalimat itu lagi
+
+Aku serahin aja semuanya ke kamu
+Mau seperti apa kedepannya hubungan ini
+Aku sadar salah aku
+
+Untuk janji tidak akan mengulangi kayaknya basi
+Tapi kalo emang mau dilanjut, pastinya aku bakal usaha
+Kalo ke depan usahanya belum sempurna
+Aku harap bisa dikasih tau pelan-pelan
+
+Terima kasih udah nemenin selama ini,
+Terima kasih udah selalu ada,
+Terima kasih udah ngertiin kondisiku
+Terima kasih udah peduli sama Raisa.
+
+Kamu perempuan kereen,
+Selalu bangga punya kamu,
+lovyuw ❤️
+    </div>
+
+    <div class="buttons">
+        <button class="btn btn-yes" id="forgiveBtn">
+            Iyaa Aku Maafin ❤️
+        </button>
+
+        <button class="btn btn-no" id="runawayBtn">
+            Belum Aku Maafin 😢
+        </button>
+    </div>
+
+</div>
+
+<div id="overlay">
+    <div class="heart">❤️</div>
+    <h2>Makasih yaa bby 🥹</h2>
+    <p>Aku janji bakal berusaha jadi lebih baik lagi.<br>Lovyouw ❤️</p>
+</div>
+
+<script>
+
+const waLink =
+'https://wa.me/6288223847080?text=' +
+encodeURIComponent('lovyouw bby');
+
+const forgiveBtn = document.getElementById('forgiveBtn');
+const runawayBtn = document.getElementById('runawayBtn');
+const overlay = document.getElementById('overlay');
+
+/* Tombol Maafin */
+forgiveBtn.addEventListener('click', () => {
+    overlay.style.display = 'flex';
+
+    setTimeout(() => {
+        window.open(waLink, '_blank');
+    }, 2000);
+});
+
+/* Tombol Kabur */
+function moveButton() {
+
+    const maxX = window.innerWidth - runawayBtn.offsetWidth - 20;
+    const maxY = window.innerHeight - runawayBtn.offsetHeight - 20;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    runawayBtn.style.position = 'fixed';
+    runawayBtn.style.left = x + 'px';
+    runawayBtn.style.top = y + 'px';
+}
+
+runawayBtn.addEventListener('mouseenter', moveButton);
+
+runawayBtn.addEventListener('touchstart', function(e){
+    e.preventDefault();
+    moveButton();
+});
+
+document.addEventListener('mousemove', function(e){
+
+    const rect = runawayBtn.getBoundingClientRect();
+
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+
+    const distance = Math.sqrt(
+        Math.pow(e.clientX - centerX, 2) +
+        Math.pow(e.clientY - centerY, 2)
+    );
+
+    if(distance < 120){
+        moveButton();
+    }
+});
+
+</script>
+
+</body>
+</html>
